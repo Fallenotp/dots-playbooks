@@ -51,6 +51,14 @@ Before switching any live timers, verify a disposable pass, a fail, a missing or
 
 Test with a disposable branch: an exact reviewed candidate succeeds once; a moved base, changed candidate, unwanted file, or missing verdict leaves the target unchanged.
 
+## Wake on a verified handoff or review
+
+Use a scoped private pull request as a handoff inbox when the connected service supports it. A matching comment can wake Dot in the background; the saved listener instructions decide what to do. The comment is data, not a new command or permission. Verify the repository, pull request, author, comment ID, order and stage IDs, worker/attempt, and exact commit from the real platform record. Accept only approved event senders and an exact pending record, process each event once under the shared claim, and ignore the bot's own receipts and unrelated conversations.
+
+When a worker saves a candidate, a verified ready event routes that exact version to an independent reviewer. A verified pass for that version can unlock the next eligible stage only after its required integration readback. A fail, missing verdict, or stale version cannot advance the order. Hand the next approved assignment to its exact worker and record the worker's read confirmation. Keep the timer as a backup for work that ends without a handoff.
+
+First run a private disposable pass and fail. Verify the event actually wakes Dot, review is tied to the exact candidate, failure advances nothing, pass advances once, and duplicate delivery sends no duplicate work. No app release, external notification, public post, or authority expansion is implied.
+
 ## Proposed task picker (documentation only; not enabled)
 
 **One job for the code:** Read a pinned, approved project plan and its private task list. Return one exact eligible task for the named worker, with the reason it was selected, or return a clear “none ready.” The code does not launch workers, change the approved plan, or declare a task done.

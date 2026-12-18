@@ -14,7 +14,7 @@
    - **Write the assignment before sending it.** While holding the claim, save a unique attempt, exact worker, job and layout, source checkpoint, proof expected, and `prepared` state in a durable dispatch record. Use a conditional write and read it back before calling the worker.
    - **Write the outcome after sending it.** Wait for the exact worker to acknowledge that it has read the assignment by repeating the attempt ID and its first step. A successful send or a generic running flag does not prove it read the task. Save `confirmed` only after that response; otherwise keep the handoff open and record `unknown` if the current wake or claim must end. An interrupted run may leave `prepared`; check whether it was sent under the recovery rule below. The label alone proves neither send nor no-send. Reconcile against the exact live worker and an assignment-specific acknowledgement or checkpoint. A generic running flag alone does not prove which assignment was received. If still uncertain, keep that assignment open and continue other lanes. Review one definitive rejection before attempting again under a new recorded attempt. Record no-op, resume and verification results.
    - If the worker service does not enforce a claim token or support an idempotency key, do not call this an exactly-once guarantee. Check the claim again right before dispatch, fail closed on uncertainty, and test recovery after a lost reply.
-4. When the previous task is blocked and inputs haven't changed, move to a different exact task. Recheck missed routes independently. A true authorization or platform blocker stays open and is escalated precisely; it doesn't authorize ending or faking the project.
+4. When using a saved work order, follow its dependency and blocked-stage rules below. Without a staged order, move only to an independently eligible task if the previous task is blocked and inputs haven't changed. Recheck missed routes independently. A true authorization or platform blocker stays open and is escalated precisely; it doesn't authorize ending or faking the project.
 5. Update the shared tracker with verified evidence and release the claim. Routine no-change checks stay quiet. Verify that actual wake and confirm times match expectations before claiming the loop works.
 
 ## Recover the previous handoff first
@@ -28,6 +28,20 @@ Put this same recovery instruction in **all five alarms**, not just the next one
 - **Confirmed:** Record the proof. This confirms the worker read the assignment, not that the task passed review. An alarm firing isn't proof of either.
 
 To test recovery, interrupt a disposable attempt after saving it but before sending it. Verify that another alarm picks it up without a user prompt, sends it once, and records the worker's exact confirmation. The saved rule is not a guarantee that a wake will act.
+
+## Follow one saved work order
+
+Use the private project tracker as the source of truth, with one stable backlog ID. Save a proposed order linked to that ID and the approved plan revision. List every unfinished phase in dependency order, with an owner or eligible role, what to deliver, the exact prerequisites, and what counts as a pass. Run independent work in parallel only when the plan says those tasks do not depend on each other.
+
+Keep the proposal separate from the active order. Verify the backlog ID, required phases, and authorized scope before promoting it once under the shared claim. Do not overwrite an active stage or silently generate a replacement plan because a worker is idle. If the current phase is blocked, record the specific prerequisite and leave dependent phases locked.
+
+Use the same instruction on every timer:
+
+> After winning the shared claim, open the pinned active work order and its saved stage record. Reconcile any interrupted attempt before sending more work. Use only the next eligible stage in that order. Save the stage ID, worker, attempt ID, and exact source revision before dispatch. Dot starts the worker and waits for that worker to repeat the assignment ID and first step. If no stage is eligible, record why and do not invent a task.
+
+A worker acknowledging a task is not a review. Save a separate, independently verified verdict tied to that exact stage, attempt, and code revision. A pass unlocks the next eligible stage; a failure or missing verdict leaves dependent work locked. After the last required stage passes, update the original backlog entry, not a second completion list. Other protected approvals remain separate.
+
+Before switching any live timers, verify a disposable pass, a fail, a missing or stale verdict, and an interruption both before and after dispatch. Confirm that another wake recovers the same stage without a duplicate launch. Keep the real order, worker identities, and evidence in the project's authorized private repo.
 
 ## Proposed task picker (documentation only; not enabled)
 

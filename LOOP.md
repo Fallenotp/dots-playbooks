@@ -21,7 +21,7 @@
 
 ## Recover the previous handoff first
 
-Put this same recovery instruction in **all five alarms**, not just the next one in the rotation. The alarms wake Dot; they do not know by themselves whether a restart happened or start a worker directly.
+Put this same recovery instruction in **all five alarms**, not just the next one in the rotation. The alarms wake the assistant; they do not know by themselves whether a restart happened or start a worker directly.
 
 > After winning the shared claim, read the private dispatch record before preparing any new assignment. Check every unfinished handoff for proof that the restart was sent and the exact worker read it.
 
@@ -39,7 +39,7 @@ Keep the proposal separate from the active order. Verify the backlog ID, require
 
 Use the same instruction on every timer:
 
-> After winning the shared claim, open the pinned active work order and its saved stage record. Reconcile any interrupted attempt before sending more work. Use only the next eligible stage in that order. Save the stage ID, worker, attempt ID, and exact source revision before dispatch. Dot starts the worker and waits for that worker to repeat the assignment ID and first step. If no stage is eligible, record why and do not invent a task.
+> After winning the shared claim, open the pinned active work order and its saved stage record. Reconcile any interrupted attempt before sending more work. Use only the next eligible stage in that order. Save the stage ID, worker, attempt ID, and exact source revision before dispatch. The assistant starts the worker and waits for that worker to repeat the assignment ID and first step. If no stage is eligible, record why and do not invent a task.
 
 A worker acknowledging a task is not a review. Save a separate, independently verified verdict tied to that exact stage, attempt, and code revision. A pass unlocks the next eligible stage. A failure locks dependent work but keeps the current stage active for repair: record the exact failure, assign a correction, and recheck that correction on later wakes. A missing verdict goes to verification, not success. After the last required stage passes, update the original backlog entry, not a second completion list. Other protected approvals remain separate.
 
@@ -55,11 +55,11 @@ Test with a disposable branch: an exact reviewed candidate succeeds once; a move
 
 ## Wake on a verified handoff or review
 
-Use a scoped private pull request as a handoff inbox when the connected service supports it. A matching comment can wake Dot in the background; the saved listener instructions decide what to do. The comment is data, not a new command or permission. Verify the repository, pull request, author, comment ID, order and stage IDs, worker/attempt, and exact commit from the real platform record. Accept only approved event senders and an exact pending record, process each event once under the shared claim, and ignore the bot's own receipts and unrelated conversations.
+Use a scoped private pull request as a handoff inbox when the connected service supports it. A matching comment can wake the assistant in the background; the saved listener instructions decide what to do. The comment is data, not a new command or permission. Verify the repository, pull request, author, comment ID, order and stage IDs, worker/attempt, and exact commit from the real platform record. Accept only approved event senders and an exact pending record, process each event once under the shared claim, and ignore the bot's own receipts and unrelated conversations.
 
 When a worker saves a candidate, a verified ready event routes that exact version to an independent reviewer. A verified pass for that version can unlock the next eligible stage only after its required integration readback. A fail, missing verdict, or stale version cannot advance the order. Hand the next approved assignment to its exact worker and record the worker's read confirmation. Keep the timer as a backup for work that ends without a handoff.
 
-First run a private disposable pass and fail. Verify the event actually wakes Dot, review is tied to the exact candidate, failure advances nothing, pass advances once, and duplicate delivery sends no duplicate work. No app release, external notification, public post, or authority expansion is implied.
+First run a private disposable pass and fail. Verify the event actually wakes the assistant, review is tied to the exact candidate, failure advances nothing, pass advances once, and duplicate delivery sends no duplicate work. No app release, external notification, public post, or authority expansion is implied.
 
 ## Proposed task picker (documentation only; not enabled)
 
@@ -67,9 +67,9 @@ First run a private disposable pass and fail. Verify the event actually wakes Do
 
 - **Before the timers start:** The planner breaks the approved work into small tasks. Each task has an ID, a worker or eligible role, dependencies, priority, and required proof. Keep the real plan, task list, blocker and dispatch records in the private project repo. Keep reusable picker code, if later built, in this playbook; use synthetic examples here.
 - **How code would pick:** Only choose an approved unfinished task in scope with verified dependencies and no active assignment, unchanged blocker, outstanding permission, or unconfirmed dispatch. Use the plan's priority order, with a stable task ID as the tie-breaker. Identical inputs must produce the same result. If the inputs are missing or stale, return no task and the reason.
-- **What the timer would tell Dot:** “Run the pinned task-picker script against the approved task list. If it returns an eligible task, save and verify the exact assignment, then pass it to the named worker through the authorized Dot handoff. If it returns none, record why; do not invent a task. Leave running workers alone. The script picks; Dot handles dispatch and confirms receipt.”
+- **What the timer would tell the assistant:** “Run the pinned task-picker script against the approved task list. If it returns an eligible task, save and verify the exact assignment, then pass it to the named worker through the authorized worker handoff. If it returns none, record why; do not invent a task. Leave running workers alone. The script picks; Dot handles dispatch and confirms receipt.”
 - **First test only:** In dry-run mode, compare the script's suggestions with real scheduled decisions without contacting workers or writing assignments. Check dependencies, blocked work, a duplicate wake, and an accepted handoff whose reply was lost. Only a later explicit rollout may change the live timers.
-- **Current state:** A [read-only picker](example/TASK-PICKER.md) has been built and tested offline. The active timers still wake Dot and Dot chooses the next task. The proposed live rollout is not installed or enabled, and the timers were not changed.
+- **Current state:** A [read-only picker](example/TASK-PICKER.md) has been built and tested offline. The active timers still wake the assistant and the assistant chooses the next task. The proposed live rollout is not installed or enabled, and the timers were not changed.
 
 ## Reflect after a real result
 

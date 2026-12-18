@@ -7,7 +7,7 @@
 Build the full change in the assigned environment, check its wiring in the code, and push it to GitHub for review. Running or testing the application is not part of builder completion.
 
 ## Include
-- When writing a task prompt for Dot or a worker, use the current project step’s scope, allowed actions, and definition of done. Don’t add, remove, or move requirements in the prompt. If the task conflicts with the step or needs a change, flag it rather than silently rewriting the prompt.
+- When writing a task prompt for the AI assistant or a worker, use the current project step’s scope, allowed actions, and definition of done. Don’t add, remove, or move requirements in the prompt. If the task conflicts with the step or needs a change, flag it rather than silently rewriting the prompt.
 - Exact file/branch scope, task and next fallback, explicit permission and test boundaries, specific evidence required, and checkpoint format.
 - Test-only gaps and the separate release gate. Preserve work when a dependency is missing. Inform the supervisor promptly if an independent assignment is needed.
 

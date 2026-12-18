@@ -17,6 +17,16 @@
 4. When the previous task is blocked and inputs haven't changed, move to a different exact task. Recheck missed routes independently. A true authorization or platform blocker stays open and is escalated precisely; it doesn't authorize ending or faking the project.
 5. Update the shared tracker with verified evidence and release the claim. Routine no-change checks stay quiet. Verify that actual wake and confirm times match expectations before claiming the loop works.
 
+## Proposed task picker (documentation only; not enabled)
+
+**One job for the code:** Read a pinned, approved project plan and its private task list. Return one exact eligible task for the named worker, with the reason it was selected, or return a clear “none ready.” The code does not launch workers, change the approved plan, or declare a task done.
+
+- **Before the timers start:** The planner breaks the approved work into small tasks. Each task has an ID, a worker or eligible role, dependencies, priority, and required proof. Keep the real plan, task list, blocker and dispatch records in the private project repo. Keep reusable picker code, if later built, in this playbook; use synthetic examples here.
+- **How code would pick:** Only choose an approved unfinished task in scope with verified dependencies and no active assignment, unchanged blocker, outstanding permission, or unconfirmed dispatch. Use the plan's priority order, with a stable task ID as the tie-breaker. Identical inputs must produce the same result. If the inputs are missing or stale, return no task and the reason.
+- **What the timer would tell Dot:** “Run the pinned task-picker script against the approved task list. If it returns an eligible task, save and verify the exact assignment, then pass it to the named worker through the authorized Dot handoff. If it returns none, record why; do not invent a task. Leave running workers alone. The script picks; Dot handles dispatch and confirms receipt.”
+- **First test only:** In dry-run mode, compare the script's suggestions with real scheduled decisions without contacting workers or writing assignments. Check dependencies, blocked work, a duplicate wake, and an accepted handoff whose reply was lost. Only a later explicit rollout may change the live timers.
+- **Current state:** The active timers wake Dot and Dot chooses the next task. This section is a proposal, not an installed script, a new timer, or a change to existing instructions.
+
 ## Reference code status
 
 The [runnable offline example](example/README.md) includes a generic supervisor and its fixture checks, not a service adapter. A script cannot directly control workers in a hosted service unless that service supplies an authorized interface. Verify an exact same-worker resume in a disposable run before deploying anything live. No installation or live access is included here.

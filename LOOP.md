@@ -6,10 +6,6 @@
 2. Use one shared claim per supervision scope and one writer for the tracker. An example rotation is five jobs, each repeating every five minutes, offset at minutes 0 through 4. This targets a check each minute; timers can be late and overlap. Verify plan limits, costs, and active job count first. Do not simply activate five uncoordinated copies.
 3. Test the claim mechanism and one real rotation with disposable work. One contender must win; duplicates, stale claims, wrong workers, and canceled work must be rejected. Check how unknown dispatch results are reconciled. Retain a slower fallback if an event can be missed.
 
-## Builder completion and app verification
-
-For every assignment, apply the [worker completion rules](WORKER-PROMPT.md#what-counts-as-worker-completion-on-any-project). Builders verify the full change and its wiring in source and save the exact revision. Assign app or device checks separately whenever the builder cannot run them; keep the project’s independent acceptance gate unchanged.
-
 ## Each wake
 
 1. Read active project rules, current tracker, exact source revisions, and the actual worker roster. Acquire and read back a shared claim using an atomic compare-and-set, with a unique token, increasing generation, and expiry. If another runner holds it, stop only this **wake**, not the project. Verify current ownership before each dispatch or tracker write. Release only your own current claim.

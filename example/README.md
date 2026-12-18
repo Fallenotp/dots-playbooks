@@ -7,8 +7,10 @@ A small supervisor loop for an **existing** worker queue. The loop checks one la
 Use Node.js 20 or newer. No dependencies or credentials.
 
 ```sh
-node supervisor.test.mjs
+node --test task-picker.test.mjs supervisor.test.mjs
 ```
+
+The [read-only task picker](TASK-PICKER.md) can also be run on an approved snapshot without dispatching anything.
 
 ## Supply adapters
 

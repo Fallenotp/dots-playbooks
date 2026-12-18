@@ -25,7 +25,7 @@
 - **How code would pick:** Only choose an approved unfinished task in scope with verified dependencies and no active assignment, unchanged blocker, outstanding permission, or unconfirmed dispatch. Use the plan's priority order, with a stable task ID as the tie-breaker. Identical inputs must produce the same result. If the inputs are missing or stale, return no task and the reason.
 - **What the timer would tell Dot:** “Run the pinned task-picker script against the approved task list. If it returns an eligible task, save and verify the exact assignment, then pass it to the named worker through the authorized Dot handoff. If it returns none, record why; do not invent a task. Leave running workers alone. The script picks; Dot handles dispatch and confirms receipt.”
 - **First test only:** In dry-run mode, compare the script's suggestions with real scheduled decisions without contacting workers or writing assignments. Check dependencies, blocked work, a duplicate wake, and an accepted handoff whose reply was lost. Only a later explicit rollout may change the live timers.
-- **Current state:** The active timers wake Dot and Dot chooses the next task. This section is a proposal, not an installed script, a new timer, or a change to existing instructions.
+- **Current state:** A [read-only picker](example/TASK-PICKER.md) has been built and tested offline. The active timers still wake Dot and Dot chooses the next task. The proposed live rollout is not installed or enabled, and the timers were not changed.
 
 ## Reference code status
 

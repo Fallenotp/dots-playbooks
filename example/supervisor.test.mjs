@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createSupervisor } from "./supervisor.mjs";
+import { pickTask } from "./task-picker.mjs";
 
 const wake = { projectId:"sample-project", laneId:"lane-a", runId:"wake-a" };
 const tests = [];
@@ -38,6 +39,7 @@ function setup(opts = {}) {
       calls.push(r);
       if (opts.lost && calls.length === 1) throw new Error("fixture lost reply");
       worker.state = "running";
+      if (opts.acceptedButLost && calls.length === 1) throw new Error("fixture accepted the dispatch but lost reply");
       return {...r,state:"running"};
     },
     confirmDispatch: r => {
@@ -126,6 +128,23 @@ test("lease loss after reservation also blocks resume and the attempt stays unre
   f.adapter.appendProof=row=>{original(row); if(row.status==="dispatch-reserved") f.setClock(11);};
   await state(f,"dispatch-unconfirmed");assert.equal(f.calls.length,0);
   await state(f,"prior-dispatch-unresolved",{...wake,runId:"wake-b"});assert.equal(f.calls.length,0);
+});
+
+test("accepted dispatch with lost reply cannot be repeated after worker stops",async()=>{
+  const f=setup({acceptedButLost:true});await state(f,"dispatch-unconfirmed");assert.equal(f.worker.state,"running");
+  await state(f,"worker-active");f.worker.state="stopped";await state(f,"prior-dispatch-unresolved");assert.equal(f.calls.length,1);
+});
+
+test("the existing nextItem seam accepts the deterministic picker without giving it dispatch controls", async()=>{
+  const f=setup(), nowMs=Date.parse("2026-01-02T12:00:00.000Z"), hi="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+  const t=(id,priority,requires=[])=>({id,lane:"lane-a",priority,requires,revision:hi});
+  const s=(id,status,verified)=>({id,status,revision:hi,permissionApproved:true,...(verified?{evidence:{receiptId:"proof-a",verified:true,taskRevision:hi}}:{})});
+  const input={approvedPlanRevision:hi,plan:{project:wake.projectId,revision:hi,tasks:[t("item-a",0,["base"]),t("item-c",2),t("item-b",1),t("base",10)]},snapshot:{
+    project:wake.projectId,planRevision:hi,observedAt:new Date(nowMs).toISOString(),worker:{id:"worker-a",lane:"lane-a",state:"stopped",checkpoint:hi},
+    states:[s("item-a","queued"),s("item-c","queued"),s("item-b","queued"),s("base","done",false)],attempts:[],
+  }};
+  f.adapter.nextItem=()=>{const selected=pickTask(input,{nowMs}).item;return selected===null?null:{id:selected.taskId};};
+  await state(f,"dispatch-confirmed");assert.equal(f.calls.length,1);assert.equal(f.calls[0].itemId,"item-b");
 });
 
 for (const [name,runTest] of tests) { await runTest(); console.log("PASS "+name); }

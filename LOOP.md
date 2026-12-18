@@ -19,7 +19,7 @@
 
 **Blocker rule:** Every blocker must have a named owner and one concrete next step to fix or remove it; follow that step back to the blocked job and verify the blocker is gone before closing it.
 
-**First-action proof:** The worker supplies proof of its first real action, and a Popcorn script checks and saves it as a separate receipt in the project’s private GitHub journal; a reply confirming the assignment is not proof that work started.
+**Start receipt:** After the first real action succeeds, the worker’s tool sends a start receipt with the job ID, attempt ID, worker identity, and evidence of that action. Popcorn verifies and saves it separately in the project’s private GitHub journal. Acknowledging the assignment or calling the receipt tool without evidence does not count.
 
 **Keep unrelated work moving:** When a wake was posted but not confirmed, give it a separate recovery record and stop it from occupying the front of the queue. Never send it twice on uncertain delivery. Jobs that depend on it stay blocked; unrelated ready jobs may continue.
 

@@ -11,6 +11,16 @@ A listener is a rule in the coordinating assistant’s setup: when a connected a
 5. **Hand off only when needed.** The assistant can assign a concrete fix to the right worker, using the [durable assignment record](LOOP.md), and save the acknowledgement. A pass is evidence for review, not permission to merge or to close the project. Deterministic checks can report objective pass/fail; a reviewer can explain code risks those checks do not cover. Neither replaces the project's independent acceptance gate.
 6. **Prove the full trip before relying on it.** Verify the event woke the assistant, the receipt matches the event, and the exact intended worker confirmed the handoff if a handoff was part of the test. No worker was restarted in the disposable webhook test. Keep existing scheduled checks as a fallback for missed events. Pause test listeners once verified; pause or remove real listeners when the authorized project ends.
 
+## Recover when GitHub cannot be reached
+
+Keep the worker’s result and its stable job/attempt ID locally before trying to post it. Never discard it until the matching record is read back from GitHub. An outside check that can run without GitHub starts the recovery runbook.
+
+1. **Check whether GitHub is down.** Open GitHub Status and compare it with what a normal browser can reach. If needed, check official incident updates and capture a screenshot of the public error only. Do not click around a private repository or reveal browser session details for an outage check.
+2. **Check where the failure is.** Compare a known-good outside connection and the machine running Popcorn. If the outside browser reaches GitHub but the machine cannot, investigate that machine’s network, DNS, clock or secure connection. If the website opens but the API fails, check the API separately. A reachable homepage does not prove the API or private repository is healthy.
+3. **Check the existing credential without revealing it.** Use approved read-only requests to check the authenticated identity and the exact repository. If those disagree, check whether the credential is expired or revoked, whether it belongs to the right account, and whether repository permissions or organization sign-in are missing. Do not print, screenshot, copy, replace or broaden a credential. If access is valid but requests are limited, honor the service’s retry time. If reads work but the write was rejected, check the required write permission, any repository rules, and the service response before retrying.
+4. **Handle an uncertain write safely.** Look for the exact job/attempt ID first. Retry only when the result is confirmed absent, and read it back after saving. If the result is already present, confirm it rather than sending another copy.
+5. **Close the loop.** Save the cause, owner, next action and recheck. If the runbook cannot determine or safely fix the cause, retain the local copy and follow the configured escalation path. Resume only the affected work after verifying GitHub and the required access are back.
+
 ## Other events the assistant can listen for
 
 | Connected app | Example of a narrowly scoped wake |

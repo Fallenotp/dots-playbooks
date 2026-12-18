@@ -24,6 +24,8 @@ Keep these in the project's own repository. Use a private repository for private
 
 ## Before closing
 
+- [ ] Review the exact saved change against its required evidence. A worker’s “I read it” confirms delivery only; it is not approval, verification, or a passed review.
+
 - [ ] Every required ID has independent proof against the target revision. No duplicates, missing items, or placeholders counted.
 - [ ] Record unrun checks separately. Never release just because source was saved.
 - [ ] Record the closure reason and approved outputs, then pause recurring supervisors for only that project. Preserve the audit trail.

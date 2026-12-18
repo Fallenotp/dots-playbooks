@@ -27,6 +27,6 @@ These are supported event types, not a promise that every account has all the co
 
 - [OpenCara](https://github.com/OpenCara/OpenCara) is the closest review-loop comparison found: it receives GitHub events, runs review agents, and can hand feedback back to an implementation agent. It runs its own agents, not existing Dot workers.
 - [Chipping Orchestrator](https://github.com/chippingway/chipping-orchestrator) keeps workflow state in GitHub and uses an independent reviewer, but runs local coding-agent CLIs.
-- [Noodle](https://github.com/poteto/noodle) is a reference for the queue, durable checkpoints, and restart recovery. See the [design comparison](NOODLE-MAPPING.md). No Noodle prompts or launcher instructions are required.
+- [Noodle](https://github.com/poteto/noodle) is the original project Popcorn adapts for its queue, durable checkpoints, and restart recovery. See the [design comparison](NOODLE-MAPPING.md). No Noodle prompts or launcher instructions are required.
 
 No ready-made repo was verified that combines these pieces for the same existing native Dot workers. Reuse the connected GitHub event and the existing supervisor rather than installing a separate agent platform just for the ping.

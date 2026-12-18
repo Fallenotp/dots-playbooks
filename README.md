@@ -1,5 +1,10 @@
 # Dot's Playbook
 
+- [Code Builder](#code-builder): plan the work, assign coding agents, and keep progress moving.
+- [Code Reviewer](CODE-REVIEWER.md): independently check code written elsewhere and return the findings.
+
+## Code Builder
+
 A practical workflow for keeping a team of coding agents making progress without letting a run ending count as the project finishing.
 
 1. [Write the project plan and tracker](PLAN-AND-TRACKER.md) before launching workers.

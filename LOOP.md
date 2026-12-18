@@ -76,3 +76,7 @@ After a failed review, interruption, or verified repair, add the lesson to the p
 ## Reference code status
 
 The [runnable offline example](example/README.md) includes a generic supervisor and its fixture checks, not a service adapter. A script cannot directly control workers in a hosted service unless that service supplies an authorized interface. Verify an exact same-worker resume in a disposable run before deploying anything live. No installation or live access is included here.
+
+## Failed-review repair check
+
+A failed review keeps the same full task open. Before another dependent job or a new assignment for the same worker, check for a saved repair that names the exact failed version and task, what the worker must build or change, and what independent proof will pass. A shutdown, disabled feature, partial fix, or generic blocker is not a repair. If delivery is uncertain, leave the attempt open and verify the exact worker’s acknowledgement instead of resending. If a real approval or input is missing, record it and keep unrelated eligible work moving. Checking the handoff never substitutes for reviewing the repaired result.

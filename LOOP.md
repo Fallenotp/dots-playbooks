@@ -16,4 +16,4 @@
 
 ## Reference code status
 
-The reference runner is a separate generic implementation, not a service adapter. A script cannot directly control workers in a hosted service unless that service supplies an authorized interface. Verify an exact same-worker resume in a disposable run before deploying anything live. No installation or live access is included here.
+The [runnable offline example](example/README.md) includes a generic supervisor and its fixture checks, not a service adapter. A script cannot directly control workers in a hosted service unless that service supplies an authorized interface. Verify an exact same-worker resume in a disposable run before deploying anything live. No installation or live access is included here.

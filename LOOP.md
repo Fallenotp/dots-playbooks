@@ -43,6 +43,14 @@ A worker acknowledging a task is not a review. Save a separate, independently ve
 
 Before switching any live timers, verify a disposable pass, a fail, a missing or stale verdict, and an interruption both before and after dispatch. Confirm that another wake recovers the same stage without a duplicate launch. Keep the real order, worker identities, and evidence in the project's authorized private repo.
 
+## Bring reviewed changes into the integration branch
+
+1. Keep each worker's change isolated from the integration branch. The reviewer records the exact candidate revision, expected integration revision, intended files, checks actually performed, and a pass or fail. Receipt of an assignment, successful exit, or an absent verdict is not a pass.
+2. Before applying the approved change, confirm the live integration branch still has the exact reviewed starting revision and the candidate still contains only the reviewed change. Use the authorized private integration branch and a non-force update, with the expected starting revision checked by the service when supported. If either side changed, the result is uncertain, or a conflict appears, stop and re-review the new exact change rather than retry blindly.
+3. Read back the updated branch and the changed files. Record the resulting revision against the same work order. An integration stage passes only after this readback; a passing review of an isolated branch alone does not unlock any stage that needs integrated code. Never merge to main, publish, or release without the applicable approval.
+
+Test with a disposable branch: an exact reviewed candidate succeeds once; a moved base, changed candidate, unwanted file, or missing verdict leaves the target unchanged.
+
 ## Proposed task picker (documentation only; not enabled)
 
 **One job for the code:** Read a pinned, approved project plan and its private task list. Return one exact eligible task for the named worker, with the reason it was selected, or return a clear “none ready.” The code does not launch workers, change the approved plan, or declare a task done.

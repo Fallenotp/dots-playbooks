@@ -19,6 +19,8 @@
 
 **Blocker rule:** Every blocker must have a named owner and one concrete next step to fix or remove it; follow that step back to the blocked job and verify the blocker is gone before closing it.
 
+**First-action proof:** The worker supplies proof of its first real action, and a Popcorn script checks and saves it as a separate receipt in the project’s private GitHub journal; a reply confirming the assignment is not proof that work started.
+
 ## Recover the previous handoff first
 
 Put this same recovery instruction in **all five alarms**, not just the next one in the rotation. The alarms wake the assistant; they do not know by themselves whether a restart happened or start a worker directly.

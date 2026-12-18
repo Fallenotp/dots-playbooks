@@ -4,9 +4,9 @@
 
 ## What counts as worker completion on any project
 
-Task completion is finishing the build, the tool build in the application. And making sure it's wired correctly.
-
-They can verify the wiring in the code. They can’t verify what happens when someone actually uses the tool in the app.
+> Their job is to fully wire each tool into Shell and push the code to GitHub. Running it on virtual phones and tablets is a separate step, not something the builders have to do to finish their assignment.
+>
+> They can verify the wiring in the code. They can’t verify what happens when someone actually uses the tool in the app.
 
 ## Include
 - Exact file/branch scope, task and next fallback, explicit permission and test boundaries, specific evidence required, and checkpoint format.

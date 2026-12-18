@@ -2,7 +2,7 @@
 
 Source reviewed: Lauren Tan’s [Noodle](https://github.com/poteto/noodle/tree/82d2921c52370f23f29086de81ccfb600939c037) at `82d2921c52370f23f29086de81ccfb600939c037`. This maps the relevant execution path, not every file; Noodle was not run for this review. This is an independent comparison, not copied source or a compatibility claim.
 
-| Part | What Noodle actually does | Small ChatGPT equivalent |
+| Part | What Noodle actually does | Popcorn equivalent |
 |---|---|---|
 | Startup and exclusion | A local process takes one runtime lock, checks state compatibility, and starts a persistent loop. [cmd_start.go](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/cmd_start.go#L61-L128) | Use a project-specific shared claim as the one writer. Scheduled wakes are separate runs; they are not one persistent process. |
 | Brief | Builds `mise.json` from backlog, active sessions, recent events/history, available capacity and configured skills; writes atomically when changed. [mise/builder.go](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/mise/builder.go#L40-L123) | Build one short status snapshot from the private tracker and event cursor. Recheck source pins before treating counts as live. |

@@ -35,6 +35,8 @@ Put this same recovery instruction in **all five alarms**, not just the next one
 
 To test recovery, interrupt a disposable attempt after saving it but before sending it. Verify that another alarm picks it up without a user prompt, sends it once, and records the worker's exact confirmation. The saved rule is not a guarantee that a wake will act.
 
+**Missing worker:** Popcorn flags the exact assignment to the coordinating AI assistant, who checks that worker’s run, assignment receipt, and saved work before resuming or handing it off; if delivery is uncertain, keep the job open and do not resend it blindly.
+
 ## Follow one saved work order
 
 Use the private project tracker as the source of truth, with one stable backlog ID. Save a proposed order linked to that ID and the approved plan revision. List every unfinished phase in dependency order, with an owner or eligible role, what to deliver, the exact prerequisites, and what counts as a pass. Run independent work in parallel only when the plan says those tasks do not depend on each other.

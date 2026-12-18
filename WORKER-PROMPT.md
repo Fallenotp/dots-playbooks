@@ -4,9 +4,7 @@
 
 ## What counts as worker completion on any project
 
-> Their job is to fully wire each tool into Shell and push the code to GitHub. Running it on virtual phones and tablets is a separate step, not something the builders have to do to finish their assignment.
->
-> They can verify the wiring in the code. They can’t verify what happens when someone actually uses the tool in the app.
+Build the full change in the assigned environment, check its wiring in the code, and push it to GitHub for review. Running or testing the application is not part of builder completion.
 
 ## Include
 - Exact file/branch scope, task and next fallback, explicit permission and test boundaries, specific evidence required, and checkpoint format.

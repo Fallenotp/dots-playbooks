@@ -1,4 +1,4 @@
-# Dot's Playbook: Code Reviewer
+# Dot's Playbooks: Code Reviewer
 
 Use this playbook when code is written somewhere else, such as in Orca, and Dot independently reviews it. Use [Code Builder](README.md#code-builder) when Dot is coordinating the people or agents writing the code.
 

@@ -5,6 +5,7 @@ A practical workflow for keeping a team of coding agents making progress without
 1. [Write the project plan and tracker](PLAN-AND-TRACKER.md) before launching workers.
 2. [Give workers a bounded prompt](WORKER-PROMPT.md) that makes the next task clear.
 3. [Run the supervision loop](LOOP.md) against a single shared tracker and claim.
+4. [Set up event listeners and review handoffs](LISTENERS.md) in order, with a receipt for the wake and any assignment.
 
 Use the [project checklists](PROJECT-CHECKLIST.md) and keep a [running project notebook](NOTEBOOK.md) so status survives worker handoffs.
 

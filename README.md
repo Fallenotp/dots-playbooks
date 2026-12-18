@@ -1,4 +1,4 @@
-# Dot's Playbook
+# Dot's Playbooks
 
 - [Code Builder](#code-builder): plan the work, assign coding agents, and keep progress moving.
 - [Code Reviewer](CODE-REVIEWER.md): independently check code written elsewhere and return the findings.

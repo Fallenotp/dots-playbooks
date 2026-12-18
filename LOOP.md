@@ -12,10 +12,22 @@
 2. Verify completion against actual evidence. Never infer it from a worker saying “done,” a successful run, or no recent activity. If verified or canceled by the owner, end the project's rotation with a receipt.
 3. Leave running workers alone. For a stopped worker, choose the next distinct authorized item based on the shared list. Resume the exact worker and checkpoint when supported; don't silently replace it.
    - **Write the assignment before sending it.** While holding the claim, save a unique attempt, exact worker, job and layout, source checkpoint, proof expected, and `prepared` state in a durable dispatch record. Use a conditional write and read it back before calling the worker.
-   - **Write the outcome after sending it.** Wait for the exact worker to acknowledge that it has read the assignment by repeating the attempt ID and its first step. A successful send or a generic running flag does not prove it read the task. Save `confirmed` only after that response; otherwise keep the handoff open and record `unknown` if the current wake or claim must end. An interrupted run may leave `prepared`; recover it as unknown, not as permission to send it twice. Reconcile against the exact live worker and an assignment-specific acknowledgement or checkpoint. A generic running flag alone does not prove which assignment was received. If still uncertain, keep that assignment open and continue other lanes. Review one definitive rejection before attempting again under a new recorded attempt. Record no-op, resume and verification results.
+   - **Write the outcome after sending it.** Wait for the exact worker to acknowledge that it has read the assignment by repeating the attempt ID and its first step. A successful send or a generic running flag does not prove it read the task. Save `confirmed` only after that response; otherwise keep the handoff open and record `unknown` if the current wake or claim must end. An interrupted run may leave `prepared`; check whether it was sent under the recovery rule below. The label alone proves neither send nor no-send. Reconcile against the exact live worker and an assignment-specific acknowledgement or checkpoint. A generic running flag alone does not prove which assignment was received. If still uncertain, keep that assignment open and continue other lanes. Review one definitive rejection before attempting again under a new recorded attempt. Record no-op, resume and verification results.
    - If the worker service does not enforce a claim token or support an idempotency key, do not call this an exactly-once guarantee. Check the claim again right before dispatch, fail closed on uncertainty, and test recovery after a lost reply.
 4. When the previous task is blocked and inputs haven't changed, move to a different exact task. Recheck missed routes independently. A true authorization or platform blocker stays open and is escalated precisely; it doesn't authorize ending or faking the project.
 5. Update the shared tracker with verified evidence and release the claim. Routine no-change checks stay quiet. Verify that actual wake and confirm times match expectations before claiming the loop works.
+
+## Recover the previous handoff first
+
+Put this same recovery instruction in **all five alarms**, not just the next one in the rotation. The alarms wake Dot; they do not know by themselves whether a restart happened or start a worker directly.
+
+> After winning the shared claim, read the private dispatch record before preparing any new assignment. Check every unfinished handoff for proof that the restart was sent and the exact worker read it.
+
+- **Definitely not sent, or explicitly rejected:** Record that outcome. If the worker is still idle and the assignment is still authorized and relevant, save a fresh attempt and send it immediately. Handle one worker at a time: don't prepare the next handoff before actually sending this one.
+- **Sent or uncertain:** Check for the exact worker's reply with the assignment ID and first step, or an authenticated checkpoint with the same details. If there's no proof, leave the handoff open. Don't resend blindly or hold up unrelated workers.
+- **Confirmed:** Record the proof. This confirms the worker read the assignment, not that the task passed review. An alarm firing isn't proof of either.
+
+To test recovery, interrupt a disposable attempt after saving it but before sending it. Verify that another alarm picks it up without a user prompt, sends it once, and records the worker's exact confirmation. The saved rule is not a guarantee that a wake will act.
 
 ## Proposed task picker (documentation only; not enabled)
 

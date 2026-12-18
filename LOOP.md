@@ -21,6 +21,8 @@
 
 **First-action proof:** The worker supplies proof of its first real action, and a Popcorn script checks and saves it as a separate receipt in the project’s private GitHub journal; a reply confirming the assignment is not proof that work started.
 
+**Keep unrelated work moving:** When a wake was posted but not confirmed, give it a separate recovery record and stop it from occupying the front of the queue. Never send it twice on uncertain delivery. Jobs that depend on it stay blocked; unrelated ready jobs may continue.
+
 ## Recover the previous handoff first
 
 Put this same recovery instruction in **all five alarms**, not just the next one in the rotation. The alarms wake the assistant; they do not know by themselves whether a restart happened or start a worker directly.

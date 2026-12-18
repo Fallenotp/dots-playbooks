@@ -39,7 +39,7 @@ Use the same instruction on every timer:
 
 > After winning the shared claim, open the pinned active work order and its saved stage record. Reconcile any interrupted attempt before sending more work. Use only the next eligible stage in that order. Save the stage ID, worker, attempt ID, and exact source revision before dispatch. Dot starts the worker and waits for that worker to repeat the assignment ID and first step. If no stage is eligible, record why and do not invent a task.
 
-A worker acknowledging a task is not a review. Save a separate, independently verified verdict tied to that exact stage, attempt, and code revision. A pass unlocks the next eligible stage; a failure or missing verdict leaves dependent work locked. After the last required stage passes, update the original backlog entry, not a second completion list. Other protected approvals remain separate.
+A worker acknowledging a task is not a review. Save a separate, independently verified verdict tied to that exact stage, attempt, and code revision. A pass unlocks the next eligible stage. A failure locks dependent work but keeps the current stage active for repair: record the exact failure, assign a correction, and recheck that correction on later wakes. A missing verdict goes to verification, not success. After the last required stage passes, update the original backlog entry, not a second completion list. Other protected approvals remain separate.
 
 Before switching any live timers, verify a disposable pass, a fail, a missing or stale verdict, and an interruption both before and after dispatch. Confirm that another wake recovers the same stage without a duplicate launch. Keep the real order, worker identities, and evidence in the project's authorized private repo.
 
@@ -68,6 +68,10 @@ First run a private disposable pass and fail. Verify the event actually wakes Do
 - **What the timer would tell Dot:** “Run the pinned task-picker script against the approved task list. If it returns an eligible task, save and verify the exact assignment, then pass it to the named worker through the authorized Dot handoff. If it returns none, record why; do not invent a task. Leave running workers alone. The script picks; Dot handles dispatch and confirms receipt.”
 - **First test only:** In dry-run mode, compare the script's suggestions with real scheduled decisions without contacting workers or writing assignments. Check dependencies, blocked work, a duplicate wake, and an accepted handoff whose reply was lost. Only a later explicit rollout may change the live timers.
 - **Current state:** A [read-only picker](example/TASK-PICKER.md) has been built and tested offline. The active timers still wake Dot and Dot chooses the next task. The proposed live rollout is not installed or enabled, and the timers were not changed.
+
+## Reflect after a real result
+
+After a failed review, interruption, or verified repair, add the lesson to the private project notebook. Keep reusable lessons without project details in the [playbook notebook](LESSONS.md). Use each lesson to improve the next assignment or check. A lesson does not replace work, approval, or a fresh verdict.
 
 ## Reference code status
 

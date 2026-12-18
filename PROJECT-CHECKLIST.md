@@ -10,6 +10,11 @@ Keep these in the project's own repository. Use a private repository for private
 - [ ] Create the project's [notebook](NOTEBOOK.md), with a committed status snapshot and event format.
 - [ ] Each worker gets one exact assignment, evidence needed, and a distinct fallback. Verify scheduler ownership and policy limits before enabling recurring work.
 
+## On every handoff
+
+- [ ] Save the exact assignment before sending it. Wait for the named worker to repeat the assignment ID and its first step.
+- [ ] Mark the handoff confirmed only after that exact response. If the current wake ends, keep the handoff unconfirmed and reconcile on the next wake; do not resend blindly or assign that worker another task. Unrelated workers may continue.
+
 ## On every checkpoint
 
 - [ ] Worker records an event with exact job, revision, result, proof, blockers, and test status, then continues to the next authorized task.

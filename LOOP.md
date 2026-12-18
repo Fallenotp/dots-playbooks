@@ -17,6 +17,8 @@
 4. When using a saved work order, follow its dependency and blocked-stage rules below. Without a staged order, move only to an independently eligible task if the previous task is blocked and inputs haven't changed. Recheck missed routes independently. A true authorization or platform blocker stays open and is escalated precisely; it doesn't authorize ending or faking the project.
 5. Update the shared tracker with verified evidence and release the claim. Routine no-change checks stay quiet. Verify that actual wake and confirm times match expectations before claiming the loop works.
 
+**Blocker rule:** Every blocker must have a named owner and one concrete next step to fix or remove it; follow that step back to the blocked job and verify the blocker is gone before closing it.
+
 ## Recover the previous handoff first
 
 Put this same recovery instruction in **all five alarms**, not just the next one in the rotation. The alarms wake Dot; they do not know by themselves whether a restart happened or start a worker directly.

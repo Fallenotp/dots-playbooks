@@ -1,6 +1,6 @@
 # Popcorn
 
-Popcorn is our adaptation of [Noodle](https://github.com/poteto/noodle) for coordinating project work. Use any AI assistant that can coordinate the work and use the configured communication channel, such as GitHub or Slack.
+Popcorn is an adaptation for coordinating project work. Use any AI assistant that can coordinate the work and use the configured communication channel, using GitHub, Slack and oracle free server
 
 - [Code Builder](#code-builder): plan the work, assign coding agents, and keep progress moving.
 - [Code Reviewer](CODE-REVIEWER.md): independently check code written elsewhere and return the findings.

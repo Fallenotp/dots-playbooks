@@ -1,4 +1,4 @@
-# Popcorn’s Playbook
+# Popcorn
 
 Popcorn is our adaptation of [Noodle](https://github.com/poteto/noodle) for coordinating project work. Use any AI assistant that can coordinate the work and use the configured communication channel, such as GitHub or Slack.
 
